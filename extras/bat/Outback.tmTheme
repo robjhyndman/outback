@@ -629,6 +629,8 @@
 			<dict>
 				<key>foreground</key>
 				<string>#ffc852</string>
+				<key>fontStyle</key>
+				<string></string>
 			</dict>
 		</dict>
 		<dict>

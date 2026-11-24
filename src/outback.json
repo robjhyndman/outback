@@ -819,7 +819,8 @@
       "name": "Heading # markers: yellow, not bold",
       "scope": "punctuation.definition.heading",
       "settings": {
-        "foreground": "$spinifex"
+        "foreground": "$spinifex",
+        "fontStyle": ""
       }
     },
     {

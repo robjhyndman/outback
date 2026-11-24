@@ -283,7 +283,8 @@
 		},
 		{
 			"scope": "punctuation.definition.heading",
-			"foreground": "#ffc852"
+			"foreground": "#ffc852",
+			"font_style": ""
 		},
 		{
 			"scope": "entity.name.section, markup.heading.setext",

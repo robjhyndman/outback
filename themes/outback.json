@@ -820,7 +820,8 @@
       "name": "Heading # markers: yellow, not bold",
       "scope": "punctuation.definition.heading",
       "settings": {
-        "foreground": "#ffc852"
+        "foreground": "#ffc852",
+        "fontStyle": ""
       }
     },
     {
