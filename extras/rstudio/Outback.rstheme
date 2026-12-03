@@ -373,8 +373,8 @@
 .xtermBgColor2 { background-color: #aeda76; }
 .xtermColor3 { color: #ffc852 !important; }
 .xtermBgColor3 { background-color: #ffc852; }
-.xtermColor4 { color: #f48d6e !important; }
-.xtermBgColor4 { background-color: #f48d6e; }
+.xtermColor4 { color: #94c8f0 !important; }
+.xtermBgColor4 { background-color: #94c8f0; }
 .xtermColor5 { color: #7eaef5 !important; }
 .xtermBgColor5 { background-color: #7eaef5; }
 .xtermColor6 { color: #86daca !important; }
@@ -389,8 +389,8 @@
 .xtermBgColor10 { background-color: #aeda76; }
 .xtermColor11 { color: #ffc852 !important; }
 .xtermBgColor11 { background-color: #ffc852; }
-.xtermColor12 { color: #f48d6e !important; }
-.xtermBgColor12 { background-color: #f48d6e; }
+.xtermColor12 { color: #94c8f0 !important; }
+.xtermBgColor12 { background-color: #94c8f0; }
 .xtermColor13 { color: #7eaef5 !important; }
 .xtermBgColor13 { background-color: #7eaef5; }
 .xtermColor14 { color: #86daca !important; }

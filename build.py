@@ -357,7 +357,7 @@ def zed(t):
         style[k], style[f"{k}.background"], style[f"{k}.border"] = c, c + "19", c
 
     others = ["terminal.ansiRed", "terminal.ansiGreen", "terminal.ansiCyan", "terminal.ansiMagenta",
-              "terminal.ansiBlue", "terminal.ansiYellow", "editorBracketHighlight.foreground1"]
+              "editorWarning.foreground", "terminal.ansiYellow", "editorBracketHighlight.foreground1"]
     style["players"] = [{"cursor": t.color("editorCursor.foreground"),
                          "background": t.color("textLink.foreground"),
                          "selection": t.color("editor.selectionBackground")}]
