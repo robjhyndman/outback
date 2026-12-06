@@ -74,5 +74,5 @@ menupopup > :is(menu, menuitem)[_moz-menuactive]:not([disabled]) {
   color: #fff2f0 !important;
 }
 ::selection {
-  background-color: #c4b7b633 !important;
+  background-color: #ee7a3c80 !important;
 }

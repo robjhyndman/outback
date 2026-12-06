@@ -968,7 +968,7 @@ def zen(t):
         css_rule(["menupopup > :is(menu, menuitem)[_moz-menuactive]:not([disabled])"],
                  [f"background-color: {t.color('menu.selectionBackground')} !important",
                   f"color: {t.color('menu.foreground')} !important"]),
-        css_rule(["::selection"], [f"background-color: {t.color('editor.selectionBackground')} !important"]),
+        css_rule(["::selection"], [f"background-color: {t.color(('menu.selectionBackground', '80'))} !important"]),
     ]
     return "\n".join([f"/* {n} */" for n in NOTE] + rules) + "\n"
 
