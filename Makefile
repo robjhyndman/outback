@@ -5,7 +5,7 @@ EDITOR_CLI ?= positron
 VERSION := $(shell python3 -I -c "import json; print(json.load(open('package.json'))['version'])")
 VSIX := build/outback-$(VERSION).vsix
 
-.PHONY: install package theme install-extras install-zen install-obsidian check clean
+.PHONY: install package theme install-extras install-zen install-obsidian install-beeper check clean
 
 install: package
 	$(EDITOR_CLI) --install-extension $(VSIX) --force
@@ -50,6 +50,7 @@ install-extras:
 	 if [ -n "$$bat" ]; then "$$bat" cache --build >/dev/null && echo "rebuilt bat's theme cache"; fi
 	@$(MAKE) --no-print-directory install-zen
 	@$(MAKE) --no-print-directory install-obsidian
+	@$(MAKE) --no-print-directory install-beeper
 
 # Zen keeps userChrome.css in its default profile, whose folder name is random:
 # installs.ini names the profile this install uses, else profiles.ini's Default=1.
@@ -87,6 +88,16 @@ install-obsidian:
 	      echo "linked $$v/.obsidian/themes/Outback"; \
 	  done; \
 	done
+
+# Beeper reads custom.css from its config folder; a file already there is kept as custom.css.bak.
+BEEPER_CSS := $(CONFIG)/BeeperTexts/custom.css
+
+install-beeper:
+	@[ -d "$(dir $(BEEPER_CSS))" ] || exit 0; \
+	 if [ -e "$(BEEPER_CSS)" ] && [ ! -L "$(BEEPER_CSS)" ]; then \
+	   mv "$(BEEPER_CSS)" "$(BEEPER_CSS).bak" && echo "moved your custom.css to $(BEEPER_CSS).bak"; fi; \
+	 ln -sfn "$(CURDIR)/extras/beeper/custom.css" "$(BEEPER_CSS)" && echo "linked $(BEEPER_CSS)"; \
+	 echo "in Beeper, run \"Reload custom CSS\" from the command bar"
 
 check:
 	python3 -I build.py --check

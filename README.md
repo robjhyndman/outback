@@ -3,7 +3,7 @@
 A warm dark theme with colours inspired by Central Australia: red earth, ochre, spinifex gold and a clear desert sky.
 It is tuned for reading and writing Quarto documents and R code, and works well with any language.
 
-Outback is available for [Positron and VS Code](#positron-and-vs-code), [RStudio](#rstudio), [Zed](#zed), [Konsole](#konsole), [KDE Plasma](#kde-plasma), [batcat](#batcat), [eza](#eza), [Zen](#zen), [Sublime Merge](#sublime-merge) and [Obsidian](#obsidian).
+Outback is available for [Positron and VS Code](#positron-and-vs-code), [RStudio](#rstudio), [Zed](#zed), [Konsole](#konsole), [KDE Plasma](#kde-plasma), [batcat](#batcat), [eza](#eza), [Zen](#zen), [Sublime Merge](#sublime-merge), [Obsidian](#obsidian) and [Beeper](#beeper).
 A light version colours code in rendered [Quarto and Pandoc](#quarto-and-pandoc) documents.
 
 ![A Quarto document in Positron with the Outback theme, beside a terminal listing files with eza](https://raw.githubusercontent.com/robjhyndman/outback/main/images/screenshot.png)
@@ -180,6 +180,18 @@ curl -fsSL -o "$d/manifest.json" "$base/manifest.json"
 ```
 
 Then choose Settings → Appearance → Themes → **Outback**, and set Base color scheme to **Dark**.
+
+### Beeper
+
+The Beeper theme is dark only, and replaces Beeper's colour themes, including sent message bubbles, which are ochre.
+
+```bash
+curl -fsSL -o ~/.config/BeeperTexts/custom.css \
+  https://raw.githubusercontent.com/robjhyndman/outback/main/extras/beeper/custom.css
+```
+
+This replaces any custom CSS you already have.
+Then set Beeper's appearance to dark, and run **Reload custom CSS** from the command bar.
 
 ### Quarto and Pandoc
 

@@ -23,6 +23,7 @@ Positron runs the installed copy of the extension, so run `make install` and rel
 | `make install-extras` | Symlink the `extras/` themes into place and rebuild bat's cache      |
 | `make install-zen`    | Symlink the Zen theme into Zen's default profile (run by `install-extras`) |
 | `make install-obsidian` | Symlink the Obsidian theme into every vault Obsidian knows (run by `install-extras`) |
+| `make install-beeper` | Symlink the Beeper theme into Beeper's config folder (run by `install-extras`) |
 | `make clean`          | Remove `build/`                                                      |
 
 ## How the theme is built
@@ -86,6 +87,12 @@ Obsidian's dark theme puts the editor on its darkest grey and the sidebar on a l
 Inline code, maths, URLs and markup characters have no variables of their own, so `OBSIDIAN_TEXT` colours them with CSS rules.
 The variable names come from `app.css` inside `obsidian.asar` in an Obsidian install, and can change between Obsidian releases.
 `make install-obsidian` reads the vault list from Obsidian's `obsidian.json` and links `extras/obsidian` into each vault as `.obsidian/themes/Outback`.
+
+Beeper's `custom.css` sets Beeper's CSS variables from Positron colour keys (`BEEPER` in `build.py`), and colours its highlight.js code blocks from TextMate scopes (`BEEPER_HLJS`).
+Beeper has two layers of variables: `--appearance-color-*`, which its `--semantic-colors-*` read, and the older `--color-*`; both are set.
+Its colour themes set variables on `body` with more specific selectors, so the theme sets them on `:root` and `body` with `!important`, inside a dark-mode media query.
+The variable names come from `build/renderer/*.css` inside `resources/app.asar` in a Beeper install.
+Beeper appends `custom.css` to the page as a `<style>` element; run **Reload custom CSS** from its command bar after `make theme`.
 
 RStudio's editor (Ace) has its own token names, so `RSTUDIO_TOKENS` in `build.py` maps CSS selectors for them to the TextMate scope whose Positron colour each should copy.
 Two cases need `:has()`: link text is a `keyword` token, as R's `if` is, so it is picked out by the URL that follows it; and unquoted YAML values are plain text, so they take their colour from a line that has a YAML key.

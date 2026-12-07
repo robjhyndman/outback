@@ -1,0 +1,176 @@
+/* Outback: generated from themes/outback.json by build.py */
+/* (https://github.com/robjhyndman/outback). Don't edit by hand; run `make theme`. */
+@media (prefers-color-scheme: dark) {
+  :root,
+  body {
+    --color-base-gray-10: #1a1513 !important;
+    --color-base-gray-20: #221c1a !important;
+    --color-base-gray-30: #221c1a !important;
+    --color-base-gray-40: #2d2523 !important;
+    --color-base-gray-50: #352c2a !important;
+    --color-base-gray-60: #352c2a !important;
+    --color-base-gray-70: #413836 !important;
+    --color-base-gray-80: #5c5351 !important;
+    --color-base-gray-85: #5c5351 !important;
+    --color-base-gray-90: #736968 !important;
+    --color-base-gray-100: #736968 !important;
+    --color-base-gray-110: #958a89 !important;
+    --color-base-gray-120: #fff2f0 !important;
+    --appearance-color-bg-primary: #1a1513 !important;
+    --appearance-color-bg-secondary: #2d2523 !important;
+    --appearance-color-bg-primary-elevated: #2d2523 !important;
+    --appearance-color-bg-secondary-elevated: #352c2a !important;
+    --appearance-color-bg-dark: #1a1513 !important;
+    --appearance-color-bg-inverse: #fff2f0 !important;
+    --appearance-color-bg-fill-primary: #fff2f01a !important;
+    --appearance-color-bg-fill-pressed: #fff2f01a !important;
+    --appearance-color-bg-fill-secondary: #fff2f026 !important;
+    --appearance-color-bg-fill-tertiary: #fff2f033 !important;
+    --appearance-color-bg-fill-quaternary: #fff2f066 !important;
+    --appearance-color-bg-fill-disabled: #fff2f014 !important;
+    --appearance-color-bg-fill-main: #ee7a3c !important;
+    --appearance-color-bg-fill-main-pressed: #ee7a3ce6 !important;
+    --appearance-color-bg-fill-main-disabled: #ee7a3c80 !important;
+    --appearance-color-bg-fill-main-muted: #ee7a3c1a !important;
+    --appearance-color-bg-fill-main-muted-pressed: #ee7a3c33 !important;
+    --appearance-color-bg-fill-danger: #ee7a3c !important;
+    --appearance-color-bg-fill-danger-hover: #ee7a3ce6 !important;
+    --appearance-color-bg-fill-danger-pressed: #ee7a3ccc !important;
+    --appearance-color-bg-fill-danger-disabled: #ee7a3c80 !important;
+    --appearance-color-bg-fill-danger-muted: #ee7a3c1a !important;
+    --appearance-color-bg-fill-danger-muted-pressed: #ee7a3c33 !important;
+    --appearance-color-bg-fill-warning: #f48d6e !important;
+    --appearance-color-bg-fill-warning-hover: #f48d6ee6 !important;
+    --appearance-color-bg-fill-warning-pressed: #f48d6ecc !important;
+    --appearance-color-bg-fill-warning-disabled: #f48d6e80 !important;
+    --appearance-color-bg-fill-warning-muted: #f48d6e1a !important;
+    --appearance-color-bg-fill-warning-muted-pressed: #f48d6e33 !important;
+    --appearance-color-border: #413836 !important;
+    --appearance-color-border-secondary: #352c2a !important;
+    --appearance-color-border-tertiary: #352c2a !important;
+    --appearance-color-border-emphasis: #958a89 !important;
+    --appearance-color-border-main: #ee7a3c4d !important;
+    --appearance-color-border-main-emphasis: #ee7a3c !important;
+    --appearance-color-border-danger: #ee7a3ce6 !important;
+    --appearance-color-border-danger-emphasis: #ee7a3c66 !important;
+    --appearance-color-border-warning: #f48d6ee6 !important;
+    --appearance-color-border-warning-emphasis: #f48d6e66 !important;
+    --appearance-color-text-primary: #fff2f0 !important;
+    --appearance-color-text-secondary: #958a89 !important;
+    --appearance-color-text-tertiary: #736968 !important;
+    --appearance-color-text-quaternary: #5c5351 !important;
+    --appearance-color-text-main: #ee7a3c !important;
+    --appearance-color-text-main-disabled: #ee7a3c80 !important;
+    --appearance-color-text-on-main: #1a1513 !important;
+    --appearance-color-text-danger: #ee7a3c !important;
+    --appearance-color-text-danger-disabled: #ee7a3c66 !important;
+    --appearance-color-text-on-danger: #1a1513 !important;
+    --appearance-color-text-warning: #f48d6e !important;
+    --appearance-color-text-warning-disabled: #f48d6e66 !important;
+    --appearance-color-text-on-warning: #1a1513 !important;
+    --appearance-color-text-inverse: #1a1513 !important;
+    --appearance-glass-main-fill: #ee7a3cb3 !important;
+    --appearance-glass-main-fill-muted: #ee7a3c33 !important;
+    --appearance-glass-danger-fill: #ee7a3cb3 !important;
+    --appearance-glass-danger-fill-muted: #ee7a3c33 !important;
+    --color-primary: #ee7a3c !important;
+    --color-surface: #1a1513 !important;
+    --color-surface-dim: #1a1513 !important;
+    --color-bg: #2d2523 !important;
+    --color-fg: #fff2f0 !important;
+    --color-on-surface: #fff2f0 !important;
+    --color-on-surface-variant: #958a89 !important;
+    --color-text-primary: #fff2f0 !important;
+    --color-text-secondary: #958a89 !important;
+    --color-text-tertiary: #736968 !important;
+    --color-primary-container: #221c1a !important;
+    --color-secondary-container: #2d2523 !important;
+    --color-tertiary-container: #221c1a !important;
+    --color-on-secondary-container: #958a89 !important;
+    --color-background-elevated: #2d2523 !important;
+    --color-background-grouped: #221c1a !important;
+    --color-outline: #413836 !important;
+    --color-on-error-container: #ee7a3c !important;
+    --error-color: #ee7a3c !important;
+    --color-delete: #ee7a3c !important;
+    --color-pin: #ffc852 !important;
+    --color-highlight-reaction: #ee7a3c59 !important;
+    --highlight-bg-color: #d9a93c40 !important;
+    --highlight-selected-bg-color: #d9a93c80 !important;
+    --bubble-out-bg: #ee7a3c !important;
+    --bubble-out-fg: #1a1513 !important;
+    --color-background-message-bubble-received: #2d2523 !important;
+  }
+  .hljs {
+    color: #fff2f0;
+    background: #352c2a;
+  }
+  .hljs-comment,
+  .hljs-quote {
+    color: #736968;
+  }
+  .hljs-keyword,
+  .hljs-doctag,
+  .hljs-formula {
+    color: #c9a8f0;
+  }
+  .hljs-section,
+  .hljs-name,
+  .hljs-selector-tag {
+    color: #c9a8f0;
+  }
+  .hljs-deletion {
+    color: #ee7a3c;
+  }
+  .hljs-addition {
+    color: #8cc496;
+  }
+  .hljs-literal {
+    color: #7eaef5;
+  }
+  .hljs-number {
+    color: #7eaef5;
+  }
+  .hljs-string,
+  .hljs-meta .hljs-string {
+    color: #ffc852;
+  }
+  .hljs-regexp {
+    color: #f48d6e;
+  }
+  .hljs-attribute,
+  .hljs-selector-class,
+  .hljs-selector-id,
+  .hljs-selector-attr,
+  .hljs-selector-pseudo {
+    color: #86daca;
+  }
+  .hljs-attr {
+    color: #ee7a3c;
+  }
+  .hljs-variable,
+  .hljs-template-variable,
+  .hljs-subst {
+    color: #fff2f0;
+  }
+  .hljs-type,
+  .hljs-built_in,
+  .hljs-title.class_,
+  .hljs-class .hljs-title {
+    color: #86daca;
+  }
+  .hljs-title,
+  .hljs-title.function_ {
+    color: #8cc496;
+  }
+  .hljs-symbol,
+  .hljs-bullet {
+    color: #94c8f0;
+  }
+  .hljs-link {
+    color: #8cc496;
+  }
+  .hljs-meta {
+    color: #c9a8f0;
+  }
+}

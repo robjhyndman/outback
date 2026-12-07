@@ -12,7 +12,8 @@ token classes onto TextMate scopes. The eza theme picks colours by palette name.
 The Zen userChrome.css sets the browser's CSS colour variables from Positron colour
 keys. The Sublime Merge theme sets Merge Dark's colour variables by palette name,
 and its colour scheme copies the token rules. The Obsidian theme.css sets
-Obsidian's CSS variables from Positron colour keys and TextMate scopes. The Pandoc/Quarto theme is for
+Obsidian's CSS variables from Positron colour keys and TextMate scopes, and the
+Beeper custom.css does the same for Beeper's. The Pandoc/Quarto theme is for
 light backgrounds: it maps Pandoc token types onto TextMate scopes and darkens
 each colour, keeping its hue, to WCAG AA contrast.
 
@@ -43,6 +44,7 @@ ZEN_PREFS_OUT = ROOT / "extras/zen/user.js"
 QUARTO_OUT = ROOT / "extras/quarto/outback-light.theme"
 OBSIDIAN_OUT = ROOT / "extras/obsidian/theme.css"
 OBSIDIAN_MANIFEST_OUT = ROOT / "extras/obsidian/manifest.json"
+BEEPER_OUT = ROOT / "extras/beeper/custom.css"
 
 # Header for the generated files; the Zed theme (JSON) has no room for one.
 NOTE = ["Outback: generated from themes/outback.json by build.py",
@@ -1181,6 +1183,144 @@ def obsidian_manifest():
     }, indent=2) + "\n"
 
 
+# Beeper's older grey ramp, darkest to lightest, which much of its CSS still uses.
+BEEPER_GREYS = {
+    "--color-base-gray-10": "night", "--color-base-gray-20": "ironbark", "--color-base-gray-30": "ironbark",
+    "--color-base-gray-40": "charcoal", "--color-base-gray-50": "embers", "--color-base-gray-60": "embers",
+    "--color-base-gray-70": "burnt", "--color-base-gray-80": "ash", "--color-base-gray-85": "ash",
+    "--color-base-gray-90": "smoke", "--color-base-gray-100": "smoke", "--color-base-gray-110": "mulga",
+    "--color-base-gray-120": "ghost-gum",
+}
+
+# Beeper CSS variable -> VS Code colour key, (key, alpha), Scope or Raw.
+# Beeper has two layers: --appearance-color-* (which its --semantic-colors-* read) and
+# the older --color-*. Its own greys get lighter from bg-primary to secondary-elevated.
+BEEPER = {
+    "--appearance-color-bg-primary": "sideBar.background",
+    "--appearance-color-bg-secondary": "editor.background",
+    "--appearance-color-bg-primary-elevated": "editor.background",
+    "--appearance-color-bg-secondary-elevated": "list.hoverBackground",
+    "--appearance-color-bg-dark": "sideBar.background",
+    "--appearance-color-bg-inverse": "foreground",
+    "--appearance-color-bg-fill-primary": ("foreground", "1a"),
+    "--appearance-color-bg-fill-pressed": ("foreground", "1a"),
+    "--appearance-color-bg-fill-secondary": ("foreground", "26"),
+    "--appearance-color-bg-fill-tertiary": ("foreground", "33"),
+    "--appearance-color-bg-fill-quaternary": ("foreground", "66"),
+    "--appearance-color-bg-fill-disabled": ("foreground", "14"),
+    "--appearance-color-bg-fill-main": "button.background",
+    "--appearance-color-bg-fill-main-pressed": "button.hoverBackground",
+    "--appearance-color-bg-fill-main-disabled": ("button.background", "80"),
+    "--appearance-color-bg-fill-main-muted": ("button.background", "1a"),
+    "--appearance-color-bg-fill-main-muted-pressed": ("button.background", "33"),
+    "--appearance-color-bg-fill-danger": "errorForeground",
+    "--appearance-color-bg-fill-danger-hover": ("errorForeground", "e6"),
+    "--appearance-color-bg-fill-danger-pressed": ("errorForeground", "cc"),
+    "--appearance-color-bg-fill-danger-disabled": ("errorForeground", "80"),
+    "--appearance-color-bg-fill-danger-muted": ("errorForeground", "1a"),
+    "--appearance-color-bg-fill-danger-muted-pressed": ("errorForeground", "33"),
+    "--appearance-color-bg-fill-warning": "editorWarning.foreground",
+    "--appearance-color-bg-fill-warning-hover": ("editorWarning.foreground", "e6"),
+    "--appearance-color-bg-fill-warning-pressed": ("editorWarning.foreground", "cc"),
+    "--appearance-color-bg-fill-warning-disabled": ("editorWarning.foreground", "80"),
+    "--appearance-color-bg-fill-warning-muted": ("editorWarning.foreground", "1a"),
+    "--appearance-color-bg-fill-warning-muted-pressed": ("editorWarning.foreground", "33"),
+    "--appearance-color-border": "editorWidget.border",
+    "--appearance-color-border-secondary": "sideBar.border",
+    "--appearance-color-border-tertiary": "sideBar.border",
+    "--appearance-color-border-emphasis": "descriptionForeground",
+    "--appearance-color-border-main": ("focusBorder", "4d"),
+    "--appearance-color-border-main-emphasis": "focusBorder",
+    "--appearance-color-border-danger": ("errorForeground", "e6"),
+    "--appearance-color-border-danger-emphasis": ("errorForeground", "66"),
+    "--appearance-color-border-warning": ("editorWarning.foreground", "e6"),
+    "--appearance-color-border-warning-emphasis": ("editorWarning.foreground", "66"),
+    "--appearance-color-text-primary": "foreground",
+    "--appearance-color-text-secondary": "descriptionForeground",
+    "--appearance-color-text-tertiary": "editorLineNumber.foreground",
+    "--appearance-color-text-quaternary": "activityBar.inactiveForeground",
+    "--appearance-color-text-main": "textLink.foreground",
+    "--appearance-color-text-main-disabled": ("textLink.foreground", "80"),
+    "--appearance-color-text-on-main": "button.foreground",
+    "--appearance-color-text-danger": "errorForeground",
+    "--appearance-color-text-danger-disabled": ("errorForeground", "66"),
+    "--appearance-color-text-on-danger": "button.foreground",
+    "--appearance-color-text-warning": "editorWarning.foreground",
+    "--appearance-color-text-warning-disabled": ("editorWarning.foreground", "66"),
+    "--appearance-color-text-on-warning": "button.foreground",
+    "--appearance-color-text-inverse": "sideBar.background",
+    "--appearance-glass-main-fill": ("focusBorder", "b3"),
+    "--appearance-glass-main-fill-muted": ("focusBorder", "33"),
+    "--appearance-glass-danger-fill": ("errorForeground", "b3"),
+    "--appearance-glass-danger-fill-muted": ("errorForeground", "33"),
+    # The older layer.
+    "--color-primary": "focusBorder",
+    "--color-surface": "sideBar.background",
+    "--color-surface-dim": "sideBar.background",
+    "--color-bg": "editor.background",
+    "--color-fg": "foreground",
+    "--color-on-surface": "foreground",
+    "--color-on-surface-variant": "descriptionForeground",
+    "--color-text-primary": "foreground",
+    "--color-text-secondary": "descriptionForeground",
+    "--color-text-tertiary": "editorLineNumber.foreground",
+    "--color-primary-container": "debugToolBar.background",
+    "--color-secondary-container": "editor.background",
+    "--color-tertiary-container": "debugToolBar.background",
+    "--color-on-secondary-container": "descriptionForeground",
+    "--color-background-elevated": "editor.background",
+    "--color-background-grouped": "debugToolBar.background",
+    "--color-outline": "editorWidget.border",
+    "--color-on-error-container": "errorForeground",
+    "--error-color": "errorForeground",
+    "--color-delete": "errorForeground",
+    "--color-pin": "badge.background",
+    "--color-highlight-reaction": ("focusBorder", "59"),
+    "--highlight-bg-color": "editor.findMatchHighlightBackground",
+    "--highlight-selected-bg-color": "editor.findMatchBackground",
+    # Message bubbles: sent in ochre, received in the editor colour.
+    "--bubble-out-bg": "button.background",
+    "--bubble-out-fg": "button.foreground",
+    "--color-background-message-bubble-received": "editor.background",
+}
+
+# highlight.js classes in code blocks -> TextMate scope.
+BEEPER_HLJS = [
+    ([".hljs-comment", ".hljs-quote"], "comment"),
+    ([".hljs-keyword", ".hljs-doctag", ".hljs-formula"], "keyword"),
+    ([".hljs-section", ".hljs-name", ".hljs-selector-tag"], "entity.name.tag"),
+    ([".hljs-deletion"], "markup.deleted"),
+    ([".hljs-addition"], "markup.inserted"),
+    ([".hljs-literal"], "constant.language"),
+    ([".hljs-number"], "constant.numeric"),
+    ([".hljs-string", ".hljs-meta .hljs-string"], "string"),
+    ([".hljs-regexp"], "string.regexp"),
+    ([".hljs-attribute", ".hljs-selector-class", ".hljs-selector-id", ".hljs-selector-attr",
+      ".hljs-selector-pseudo"], "entity.other.attribute-name"),
+    ([".hljs-attr"], "support.type.property-name.json"),
+    ([".hljs-variable", ".hljs-template-variable", ".hljs-subst"], "variable"),
+    ([".hljs-type", ".hljs-built_in", ".hljs-title.class_", ".hljs-class .hljs-title"], "entity.name.type"),
+    ([".hljs-title", ".hljs-title.function_"], "entity.name.function"),
+    ([".hljs-symbol", ".hljs-bullet"], "punctuation.definition.list.begin.markdown"),
+    ([".hljs-link"], "markup.underline.link"),
+    ([".hljs-meta"], "meta.preprocessor"),
+]
+
+
+def beeper(t, palette):
+    """custom.css for Beeper: dark only, so everything sits in a dark media query.
+    Beeper sets its variables on :root and, for its colour themes, on body, so these
+    go on both, with !important to win over the themes' more specific selectors."""
+    decls = [f"{var}: {pick(palette, name, 'BEEPER_GREYS')} !important" for var, name in BEEPER_GREYS.items()]
+    decls += [f"{var}: {css_value(t, spec)} !important" for var, spec in BEEPER.items()]
+    rules = [css_rule([":root", "body"], decls),
+             css_rule([".hljs"], [f"color: {t.color('editor.foreground')}",
+                                  f"background: {t.color('textCodeBlock.background')}"])]
+    rules += [css_rule(selectors, [f"color: {css_value(t, Scope(scope))}"]) for selectors, scope in BEEPER_HLJS]
+    body = "\n".join(rules).replace("\n", "\n  ")
+    return "\n".join([f"/* {n} */" for n in NOTE] + ["@media (prefers-color-scheme: dark) {", "  " + body, "}"]) + "\n"
+
+
 # Sublime Merge colour scheme: global -> VS Code colour key.
 SM_GLOBAL = {
     "background": "editor.background",
@@ -1345,7 +1485,8 @@ def main():
     outputs = ((THEME_OUT, theme), (ZED_OUT, zed(t)), (KONSOLE_OUT, konsole(t)), (KDE_OUT, kde(t, pal)), (BAT_OUT, bat(t)),
                (EZA_OUT, eza(pal)), (RSTUDIO_OUT, rstudio(t, pal)),
                (ZEN_OUT, zen(t)), (ZEN_PREFS_OUT, zen_prefs()),
-               (OBSIDIAN_OUT, obsidian(t, pal)), (OBSIDIAN_MANIFEST_OUT, obsidian_manifest()), (QUARTO_OUT, pandoc_light(t, pal)),
+               (OBSIDIAN_OUT, obsidian(t, pal)), (OBSIDIAN_MANIFEST_OUT, obsidian_manifest()),
+               (BEEPER_OUT, beeper(t, pal)), (QUARTO_OUT, pandoc_light(t, pal)),
                *sublime_merge(t, pal).items())
     for path, text in outputs:
         current = path.read_text() if path.exists() else None
