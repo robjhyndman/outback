@@ -26,6 +26,7 @@ theme:
 	@# Sublime Merge doesn't notice changes behind its symlinks; touching the links does.
 	@find "$(CONFIG)/sublime-merge/Packages/User" -maxdepth 1 \
 	  -lname "$(CURDIR)/extras/sublime-merge/*" -exec touch -h {} + 2>/dev/null || true
+	@$(MAKE) --no-print-directory install-obsidian OBSIDIAN_REFRESH=1
 
 # Symlink the extras where each app looks for them, so a pull and rebuild updates them.
 CONFIG := $(or $(XDG_CONFIG_HOME),$(HOME)/.config)
@@ -75,6 +76,8 @@ install-zen:
 	done
 
 # Obsidian keeps themes in each vault; obsidian.json lists the vaults.
+# The theme is copied, not linked, so it syncs to Obsidian on other devices.
+# OBSIDIAN_REFRESH=1 updates only vaults that already have it (make theme does this).
 OBSIDIAN_DIRS := $(CONFIG)/obsidian $(HOME)/.var/app/md.obsidian.Obsidian/config/obsidian \
                  $(HOME)/snap/obsidian/current/.config/obsidian
 
@@ -83,9 +86,12 @@ install-obsidian:
 	  [ -f "$$d/obsidian.json" ] || continue; \
 	  python3 -I -c 'import json, sys; [print(v["path"]) for v in json.load(open(sys.argv[1]))["vaults"].values()]' \
 	    "$$d/obsidian.json" | while IFS= read -r v; do \
+	    t="$$v/.obsidian/themes/Outback"; \
 	    [ -d "$$v/.obsidian" ] || continue; \
-	    mkdir -p "$$v/.obsidian/themes" && ln -sfn "$(CURDIR)/extras/obsidian" "$$v/.obsidian/themes/Outback" && \
-	      echo "linked $$v/.obsidian/themes/Outback"; \
+	    [ -z "$(OBSIDIAN_REFRESH)" ] || [ -d "$$t" ] || continue; \
+	    { [ ! -L "$$t" ] || rm "$$t"; } && mkdir -p "$$t" && \
+	      cp "$(CURDIR)"/extras/obsidian/theme.css "$(CURDIR)"/extras/obsidian/manifest.json "$$t/" && \
+	      echo "copied the Obsidian theme to $$t"; \
 	  done; \
 	done
 

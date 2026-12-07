@@ -22,7 +22,7 @@ Positron runs the installed copy of the extension, so run `make install` and rel
 | `make check`          | Fail if any generated file is out of date                            |
 | `make install-extras` | Symlink the `extras/` themes into place and rebuild bat's cache      |
 | `make install-zen`    | Symlink the Zen theme into Zen's default profile (run by `install-extras`) |
-| `make install-obsidian` | Symlink the Obsidian theme into every vault Obsidian knows (run by `install-extras`) |
+| `make install-obsidian` | Copy the Obsidian theme into every vault Obsidian knows (run by `install-extras`) |
 | `make install-beeper` | Symlink the Beeper theme into Beeper's config folder (run by `install-extras`) |
 | `make clean`          | Remove `build/`                                                      |
 
@@ -86,7 +86,8 @@ Obsidian's `theme.css` sets Obsidian's CSS variables under `.theme-dark` from Po
 Obsidian's dark theme puts the editor on its darkest grey and the sidebar on a lighter one, the reverse of Outback, so the backgrounds are set directly rather than through Obsidian's `--color-base-*` greys.
 Inline code, maths, URLs and markup characters have no variables of their own, so `OBSIDIAN_TEXT` colours them with CSS rules.
 The variable names come from `app.css` inside `obsidian.asar` in an Obsidian install, and can change between Obsidian releases.
-`make install-obsidian` reads the vault list from Obsidian's `obsidian.json` and links `extras/obsidian` into each vault as `.obsidian/themes/Outback`.
+`make install-obsidian` reads the vault list from Obsidian's `obsidian.json` and copies `extras/obsidian` into each vault as `.obsidian/themes/Outback`.
+It copies rather than links so that the theme syncs with the vault to other devices, and `make theme` refreshes the copies.
 
 Beeper's `custom.css` sets Beeper's CSS variables from Positron colour keys (`BEEPER` in `build.py`), and colours its highlight.js code blocks from TextMate scopes (`BEEPER_HLJS`).
 Beeper has two layers of variables: `--appearance-color-*`, which its `--semantic-colors-*` read, and the older `--color-*`; both are set.
