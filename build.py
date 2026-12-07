@@ -1145,26 +1145,28 @@ OBSIDIAN_TEXT = [
 ]
 
 
+def css_value(t, spec):
+    """A CSS colour from a VS Code colour key, (key, alpha), Scope or Raw."""
+    if isinstance(spec, Raw):
+        return spec
+    if isinstance(spec, Scope):
+        c = t.resolve(spec, "foreground")
+        if not c:
+            die(f"no foreground for scope '{spec}' in {SRC.relative_to(ROOT)}")
+        return c.lower()
+    return t.color(spec)
+
+
 def obsidian(t, palette):
     """theme.css for Obsidian: dark only, applied under .theme-dark."""
-    def value(spec):
-        if isinstance(spec, Raw):
-            return spec
-        if isinstance(spec, Scope):
-            c = t.resolve(spec, "foreground")
-            if not c:
-                die(f"no foreground for scope '{spec}' in {SRC.relative_to(ROOT)}")
-            return c.lower()
-        return t.color(spec)
-
     decls = [f"{var}: {pick(palette, name, 'OBSIDIAN_GREYS')}" for var, name in OBSIDIAN_GREYS.items()]
     for hue, spec in OBSIDIAN_HUES.items():
-        c = value(spec)
+        c = css_value(t, spec)
         decls += [f"--color-{hue}: {c}", f"--color-{hue}-rgb: {rgb(c).replace(',', ', ')}"]
-    decls += [f"{var}: {value(spec)}" for var, spec in OBSIDIAN.items()]
+    decls += [f"{var}: {css_value(t, spec)}" for var, spec in OBSIDIAN.items()]
     rules = [css_rule([".theme-dark"], decls)]
     for selectors, scope in OBSIDIAN_TEXT:
-        rules.append(css_rule([f".theme-dark {s}" for s in selectors], [f"color: {value(Scope(scope))}"]))
+        rules.append(css_rule([f".theme-dark {s}" for s in selectors], [f"color: {css_value(t, Scope(scope))}"]))
     return "\n".join([f"/* {n} */" for n in NOTE] + rules) + "\n"
 
 
