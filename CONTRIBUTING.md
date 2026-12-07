@@ -22,6 +22,7 @@ Positron runs the installed copy of the extension, so run `make install` and rel
 | `make check`          | Fail if any generated file is out of date                            |
 | `make install-extras` | Symlink the `extras/` themes into place and rebuild bat's cache      |
 | `make install-zen`    | Symlink the Zen theme into Zen's default profile (run by `install-extras`) |
+| `make install-obsidian` | Symlink the Obsidian theme into every vault Obsidian knows (run by `install-extras`) |
 | `make clean`          | Remove `build/`                                                      |
 
 ## How the theme is built
@@ -79,6 +80,12 @@ Sublime Merge's theme extends its built-in Merge Dark theme and sets Merge Dark'
 The diffs, commit messages and text fields use a Sublime colour scheme built from the token rules, as bat's is.
 Merge Dark's variables are in `Merge Dark.sublime-theme` inside `Packages/Theme - Merge.sublime-package` (a zip) in a Sublime Merge install.
 Sublime Merge does not notice changes to the files its symlinks point to, so `make theme` touches the symlinks to make it reload them.
+
+Obsidian's `theme.css` sets Obsidian's CSS variables under `.theme-dark` from Positron colour keys and TextMate scopes (`OBSIDIAN` in `build.py`).
+Obsidian's dark theme puts the editor on its darkest grey and the sidebar on a lighter one, the reverse of Outback, so the backgrounds are set directly rather than through Obsidian's `--color-base-*` greys.
+Inline code, maths, URLs and markup characters have no variables of their own, so `OBSIDIAN_TEXT` colours them with CSS rules.
+The variable names come from `app.css` inside `obsidian.asar` in an Obsidian install, and can change between Obsidian releases.
+`make install-obsidian` reads the vault list from Obsidian's `obsidian.json` and links `extras/obsidian` into each vault as `.obsidian/themes/Outback`.
 
 RStudio's editor (Ace) has its own token names, so `RSTUDIO_TOKENS` in `build.py` maps CSS selectors for them to the TextMate scope whose Positron colour each should copy.
 Two cases need `:has()`: link text is a `keyword` token, as R's `if` is, so it is picked out by the URL that follows it; and unquoted YAML values are plain text, so they take their colour from a line that has a YAML key.

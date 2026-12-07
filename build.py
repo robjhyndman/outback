@@ -11,7 +11,8 @@ Positron colour keys and TextMate scopes. The RStudio theme maps RStudio's own (
 token classes onto TextMate scopes. The eza theme picks colours by palette name.
 The Zen userChrome.css sets the browser's CSS colour variables from Positron colour
 keys. The Sublime Merge theme sets Merge Dark's colour variables by palette name,
-and its colour scheme copies the token rules. The Pandoc/Quarto theme is for
+and its colour scheme copies the token rules. The Obsidian theme.css sets
+Obsidian's CSS variables from Positron colour keys and TextMate scopes. The Pandoc/Quarto theme is for
 light backgrounds: it maps Pandoc token types onto TextMate scopes and darkens
 each colour, keeping its hue, to WCAG AA contrast.
 
@@ -40,6 +41,8 @@ RSTUDIO_OUT = ROOT / "extras/rstudio/Outback.rstheme"
 ZEN_OUT = ROOT / "extras/zen/userChrome.css"
 ZEN_PREFS_OUT = ROOT / "extras/zen/user.js"
 QUARTO_OUT = ROOT / "extras/quarto/outback-light.theme"
+OBSIDIAN_OUT = ROOT / "extras/obsidian/theme.css"
+OBSIDIAN_MANIFEST_OUT = ROOT / "extras/obsidian/manifest.json"
 
 # Header for the generated files; the Zed theme (JSON) has no room for one.
 NOTE = ["Outback: generated from themes/outback.json by build.py",
@@ -979,6 +982,203 @@ def zen_prefs():
         'user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);']) + "\n"
 
 
+class Scope(str):
+    """A TextMate scope, whose Positron foreground colour is used."""
+
+
+# Obsidian's grey ramp, darkest to lightest. Its dark theme puts the editor on the
+# darkest grey, but Outback's editor is lighter than its sidebar, so the backgrounds
+# below are set directly and these feed only the colours Obsidian derives from them.
+OBSIDIAN_GREYS = {
+    "--color-base-00": "night", "--color-base-05": "ironbark", "--color-base-10": "ironbark",
+    "--color-base-20": "charcoal", "--color-base-25": "embers", "--color-base-30": "embers",
+    "--color-base-35": "burnt", "--color-base-40": "ash", "--color-base-50": "smoke",
+    "--color-base-60": "mulga", "--color-base-70": "saltpan", "--color-base-100": "ghost-gum",
+}
+
+# Obsidian's named hues, used by callouts, the graph and plugins. Each also gets an -rgb copy.
+OBSIDIAN_HUES = {
+    "red": "terminal.ansiRed",
+    "orange": "editorWarning.foreground",
+    "yellow": "terminal.ansiYellow",
+    "green": "terminal.ansiGreen",
+    "cyan": "terminal.ansiCyan",
+    "blue": "terminal.ansiBlue",
+    "purple": Scope("keyword"),
+    "pink": Scope("markup.inline.raw"),
+}
+
+# Obsidian CSS variable -> VS Code colour key, (key, alpha), Scope or Raw.
+OBSIDIAN = {
+    # Obsidian's accent setting sets --accent-h/s/l; these ignore it.
+    "--color-accent": "focusBorder",
+    "--color-accent-1": "focusBorder",
+    "--color-accent-2": "focusBorder",
+    "--background-primary": "editor.background",
+    "--background-primary-alt": "textCodeBlock.background",
+    "--background-secondary": "sideBar.background",
+    "--background-secondary-alt": "list.hoverBackground",
+    "--background-modifier-border": "sideBar.border",
+    "--background-modifier-border-hover": "editorWidget.border",
+    "--background-modifier-border-focus": "focusBorder",
+    "--background-modifier-hover": "modernActivityBarItem.hoverBackground",
+    "--background-modifier-active-hover": "editorSuggestWidget.selectedBackground",
+    "--background-modifier-form-field": "input.background",
+    "--background-modifier-error": "errorForeground",
+    "--background-modifier-error-hover": "errorForeground",
+    "--background-modifier-success": "gitDecoration.addedResourceForeground",
+    "--background-modifier-message": "notifications.background",
+    "--interactive-normal": "input.background",
+    "--interactive-hover": "input.border",
+    "--interactive-accent": "button.background",
+    "--interactive-accent-hover": "button.hoverBackground",
+    "--text-normal": "foreground",
+    "--text-muted": "descriptionForeground",
+    "--text-faint": "editorLineNumber.foreground",
+    "--text-on-accent": "button.foreground",
+    "--text-error": "errorForeground",
+    "--text-warning": "editorWarning.foreground",
+    "--text-success": "gitDecoration.addedResourceForeground",
+    "--text-accent": "textLink.foreground",
+    "--text-accent-hover": "textLink.activeForeground",
+    "--text-highlight-bg": "editor.findMatchHighlightBackground",
+    "--text-selection": "editor.selectionBackground",
+    "--caret-color": "editorCursor.foreground",
+    "--titlebar-background": "titleBar.activeBackground",
+    "--titlebar-background-focused": "titleBar.activeBackground",
+    "--titlebar-text-color": "titleBar.inactiveForeground",
+    "--titlebar-text-color-focused": "titleBar.activeForeground",
+    "--titlebar-border-color": "titleBar.border",
+    "--ribbon-background": "activityBar.background",
+    "--ribbon-background-collapsed": "activityBar.background",
+    "--status-bar-background": "statusBar.background",
+    "--status-bar-border-color": "statusBar.border",
+    "--status-bar-text-color": "descriptionForeground",
+    "--tab-container-background": "editorGroupHeader.tabsBackground",
+    "--tab-background-active": "tab.activeBackground",
+    "--tab-text-color": "tab.inactiveForeground",
+    "--tab-text-color-active": "tab.inactiveForeground",
+    "--tab-text-color-focused": "tab.inactiveForeground",
+    "--tab-text-color-focused-active": "tab.activeForeground",
+    "--tab-text-color-focused-active-current": "tab.activeForeground",
+    "--tab-text-color-focused-highlighted": "tab.activeModifiedBorder",
+    "--tab-outline-color": "tab.border",
+    "--tab-divider-color": "tab.border",
+    "--divider-color": "sideBar.border",
+    "--divider-color-hover": "focusBorder",
+    "--nav-item-color": "sideBar.foreground",
+    "--nav-item-color-hover": "sideBar.foreground",
+    "--nav-item-color-active": "list.activeSelectionForeground",
+    "--nav-item-color-selected": "list.activeSelectionForeground",
+    "--nav-item-color-highlighted": "list.highlightForeground",
+    "--nav-item-background-hover": "list.hoverBackground",
+    "--nav-item-background-active": "list.activeSelectionBackground",
+    "--nav-item-background-selected": "list.activeSelectionBackground",
+    "--nav-heading-color": "sideBarSectionHeader.foreground",
+    "--scrollbar-thumb-bg": "scrollbarSlider.background",
+    "--scrollbar-active-thumb-bg": "scrollbarSlider.activeBackground",
+    "--indentation-guide-color": "editorIndentGuide.background",
+    "--indentation-guide-color-active": "editorIndentGuide.activeBackground1",
+    "--modal-background": "editorWidget.background",
+    "--modal-border-color": "editorWidget.border",
+    # Markdown
+    "--h1-color": Scope("markup.heading"),
+    "--h2-color": Scope("markup.heading"),
+    "--h3-color": Scope("markup.heading"),
+    "--h4-color": Scope("markup.heading"),
+    "--h5-color": Scope("markup.heading"),
+    "--h6-color": Scope("markup.heading"),
+    "--bold-color": Scope("markup.bold"),
+    "--italic-color": Scope("markup.italic"),
+    "--link-color": Scope("string.other.link.title"),
+    "--link-color-hover": Scope("string.other.link.title"),
+    "--link-unresolved-color": Scope("string.other.link.title"),
+    "--link-external-color": Scope("string.other.link.title"),
+    "--link-external-color-hover": Scope("string.other.link.title"),
+    "--tag-color": Scope("keyword.control.import.reference"),
+    "--tag-color-hover": Scope("keyword.control.import.reference"),
+    "--tag-background": ("focusBorder", "1a"),
+    "--tag-background-hover": ("focusBorder", "33"),
+    "--blockquote-border-color": "textBlockQuote.border",
+    "--hr-color": "editorWidget.border",
+    "--list-marker-color": Scope("punctuation.definition.list.begin.markdown"),
+    "--list-marker-color-hover": "foreground",
+    "--checkbox-color": "button.background",
+    "--checkbox-color-hover": "button.hoverBackground",
+    "--checkbox-border-color": "descriptionForeground",
+    "--checkbox-marker-color": "button.foreground",
+    "--table-header-color": "foreground",
+    "--table-border-color": "editorWidget.border",
+    "--metadata-label-text-color": Scope("entity.name.tag.yaml"),
+    "--metadata-input-text-color": Scope("string"),
+    # Code blocks
+    "--code-background": "textCodeBlock.background",
+    "--code-normal": "editor.foreground",
+    "--code-comment": Scope("comment"),
+    "--code-function": Scope("entity.name.function"),
+    "--code-important": Scope("string.regexp"),
+    "--code-keyword": Scope("keyword"),
+    "--code-operator": Scope("keyword.operator"),
+    "--code-property": Scope("support.type.property-name.json"),
+    "--code-punctuation": "descriptionForeground",
+    "--code-string": Scope("string"),
+    "--code-tag": Scope("entity.name.tag"),
+    "--code-value": Scope("constant.numeric"),
+    # Graph view
+    "--graph-line": "editorWidget.border",
+    "--graph-node": "descriptionForeground",
+    "--graph-node-focused": "focusBorder",
+    "--graph-node-unresolved": "editorLineNumber.foreground",
+    "--graph-node-tag": "gitDecoration.addedResourceForeground",
+    "--graph-node-attachment": "badge.background",
+    "--graph-text": "foreground",
+}
+
+# Text that Obsidian colours with --code-normal or not at all, as (selectors, scope).
+OBSIDIAN_TEXT = [
+    ([".cm-s-obsidian span.cm-inline-code:not(.cm-formatting)", ".markdown-rendered :not(pre) > code"],
+     "markup.inline.raw"),
+    ([".cm-s-obsidian span.cm-math", ".markdown-rendered .math"], "markup.math.inline.markdown"),
+    ([".cm-s-obsidian span.cm-url", ".cm-s-obsidian span.cm-formatting-link.cm-url"], "markup.underline.link"),
+    ([".cm-s-obsidian span.cm-formatting-strong", ".cm-s-obsidian span.cm-formatting-em",
+      ".cm-s-obsidian span.cm-formatting-code"], "punctuation.definition.bold"),
+]
+
+
+def obsidian(t, palette):
+    """theme.css for Obsidian: dark only, applied under .theme-dark."""
+    def value(spec):
+        if isinstance(spec, Raw):
+            return spec
+        if isinstance(spec, Scope):
+            c = t.resolve(spec, "foreground")
+            if not c:
+                die(f"no foreground for scope '{spec}' in {SRC.relative_to(ROOT)}")
+            return c.lower()
+        return t.color(spec)
+
+    decls = [f"{var}: {pick(palette, name, 'OBSIDIAN_GREYS')}" for var, name in OBSIDIAN_GREYS.items()]
+    for hue, spec in OBSIDIAN_HUES.items():
+        c = value(spec)
+        decls += [f"--color-{hue}: {c}", f"--color-{hue}-rgb: {rgb(c).replace(',', ', ')}"]
+    decls += [f"{var}: {value(spec)}" for var, spec in OBSIDIAN.items()]
+    rules = [css_rule([".theme-dark"], decls)]
+    for selectors, scope in OBSIDIAN_TEXT:
+        rules.append(css_rule([f".theme-dark {s}" for s in selectors], [f"color: {value(Scope(scope))}"]))
+    return "\n".join([f"/* {n} */" for n in NOTE] + rules) + "\n"
+
+
+def obsidian_manifest():
+    pkg = json.loads((ROOT / "package.json").read_text())
+    return json.dumps({
+        "name": "Outback",
+        "version": pkg["version"],
+        "minAppVersion": "1.0.0",
+        "author": pkg["author"]["name"],
+        "authorUrl": "https://github.com/robjhyndman/outback",
+    }, indent=2) + "\n"
+
+
 # Sublime Merge colour scheme: global -> VS Code colour key.
 SM_GLOBAL = {
     "background": "editor.background",
@@ -1142,7 +1342,8 @@ def main():
     stale = []
     outputs = ((THEME_OUT, theme), (ZED_OUT, zed(t)), (KONSOLE_OUT, konsole(t)), (KDE_OUT, kde(t, pal)), (BAT_OUT, bat(t)),
                (EZA_OUT, eza(pal)), (RSTUDIO_OUT, rstudio(t, pal)),
-               (ZEN_OUT, zen(t)), (ZEN_PREFS_OUT, zen_prefs()), (QUARTO_OUT, pandoc_light(t, pal)),
+               (ZEN_OUT, zen(t)), (ZEN_PREFS_OUT, zen_prefs()),
+               (OBSIDIAN_OUT, obsidian(t, pal)), (OBSIDIAN_MANIFEST_OUT, obsidian_manifest()), (QUARTO_OUT, pandoc_light(t, pal)),
                *sublime_merge(t, pal).items())
     for path, text in outputs:
         current = path.read_text() if path.exists() else None

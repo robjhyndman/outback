@@ -3,7 +3,7 @@
 A warm dark theme with colours inspired by Central Australia: red earth, ochre, spinifex gold and a clear desert sky.
 It is tuned for reading and writing Quarto documents and R code, and works well with any language.
 
-Outback is available for [Positron and VS Code](#positron-and-vs-code), [RStudio](#rstudio), [Zed](#zed), [Konsole](#konsole), [KDE Plasma](#kde-plasma), [batcat](#batcat), [eza](#eza), [Zen](#zen) and [Sublime Merge](#sublime-merge).
+Outback is available for [Positron and VS Code](#positron-and-vs-code), [RStudio](#rstudio), [Zed](#zed), [Konsole](#konsole), [KDE Plasma](#kde-plasma), [batcat](#batcat), [eza](#eza), [Zen](#zen), [Sublime Merge](#sublime-merge) and [Obsidian](#obsidian).
 A light version colours code in rendered [Quarto and Pandoc](#quarto-and-pandoc) documents.
 
 ![A Quarto document in Positron with the Outback theme, beside a terminal listing files with eza](https://raw.githubusercontent.com/robjhyndman/outback/main/images/screenshot.png)
@@ -165,6 +165,21 @@ done
 
 On macOS and Windows, set `d` to the `User` folder that Preferences → Browse Packages opens.
 Then choose Preferences → Edit Settings and add `"theme": "Outback.sublime-theme"`.
+
+### Obsidian
+
+The Obsidian theme is dark only, and uses ochre in place of Obsidian's accent colour setting.
+Run this in your vault's folder:
+
+```bash
+d=.obsidian/themes/Outback
+mkdir -p "$d"
+base=https://raw.githubusercontent.com/robjhyndman/outback/main/extras/obsidian
+curl -fsSL -o "$d/theme.css" "$base/theme.css"
+curl -fsSL -o "$d/manifest.json" "$base/manifest.json"
+```
+
+Then choose Settings → Appearance → Themes → **Outback**, and set Base color scheme to **Dark**.
 
 ### Quarto and Pandoc
 

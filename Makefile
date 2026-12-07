@@ -5,7 +5,7 @@ EDITOR_CLI ?= positron
 VERSION := $(shell python3 -I -c "import json; print(json.load(open('package.json'))['version'])")
 VSIX := build/outback-$(VERSION).vsix
 
-.PHONY: install package theme install-extras install-zen check clean
+.PHONY: install package theme install-extras install-zen install-obsidian check clean
 
 install: package
 	$(EDITOR_CLI) --install-extension $(VSIX) --force
@@ -49,6 +49,7 @@ install-extras:
 	@bat=$$(command -v batcat || command -v bat); \
 	 if [ -n "$$bat" ]; then "$$bat" cache --build >/dev/null && echo "rebuilt bat's theme cache"; fi
 	@$(MAKE) --no-print-directory install-zen
+	@$(MAKE) --no-print-directory install-obsidian
 
 # Zen keeps userChrome.css in its default profile, whose folder name is random:
 # installs.ini names the profile this install uses, else profiles.ini's Default=1.
@@ -70,6 +71,21 @@ install-zen:
 	    echo "$$prof/user.js exists; add the line in extras/zen/user.js to it"; \
 	  else ln -sfn "$(CURDIR)/extras/zen/user.js" "$$prof/user.js" && echo "linked $$prof/user.js"; fi; \
 	  echo "restart Zen to see the changes"; break; \
+	done
+
+# Obsidian keeps themes in each vault; obsidian.json lists the vaults.
+OBSIDIAN_DIRS := $(CONFIG)/obsidian $(HOME)/.var/app/md.obsidian.Obsidian/config/obsidian \
+                 $(HOME)/snap/obsidian/current/.config/obsidian
+
+install-obsidian:
+	@for d in $(OBSIDIAN_DIRS); do \
+	  [ -f "$$d/obsidian.json" ] || continue; \
+	  python3 -I -c 'import json, sys; [print(v["path"]) for v in json.load(open(sys.argv[1]))["vaults"].values()]' \
+	    "$$d/obsidian.json" | while IFS= read -r v; do \
+	    [ -d "$$v/.obsidian" ] || continue; \
+	    mkdir -p "$$v/.obsidian/themes" && ln -sfn "$(CURDIR)/extras/obsidian" "$$v/.obsidian/themes/Outback" && \
+	      echo "linked $$v/.obsidian/themes/Outback"; \
+	  done; \
 	done
 
 check:
