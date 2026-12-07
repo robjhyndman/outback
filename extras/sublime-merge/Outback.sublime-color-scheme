@@ -309,7 +309,7 @@
 		},
 		{
 			"scope": "string.other.link.title, string.other.link.description",
-			"foreground": "#f48d6e"
+			"foreground": "#94c8f0"
 		},
 		{
 			"scope": "keyword.control.import.reference",

@@ -872,13 +872,13 @@
       }
     },
     {
-      "name": "Link text in [text](url) and [text][ref]: sunset",
+      "name": "Link text in [text](url) and [text][ref]: sky",
       "scope": [
         "string.other.link.title",
         "string.other.link.description"
       ],
       "settings": {
-        "foreground": "$sunset"
+        "foreground": "$sky"
       }
     },
     {

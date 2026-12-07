@@ -15,7 +15,7 @@ A light version colours code in rendered [Quarto and Pandoc](#quarto-and-pandoc)
 | Headings                                           | spinifex `#ffc852`, bold      |
 | Strings                                            | spinifex `#ffc852`            |
 | Inline code                                        | desert rose `#eaa6c6`         |
-| Link text                                          | sunset `#f48d6e`              |
+| Link text                                          | sky `#94c8f0`                 |
 | Link URLs, function names and inserted text        | sage `#8cc496`                |
 | YAML, TOML and JSON keys                           | ochre `#ee7a3c`               |
 | Cross-references such as `@fig-beer`               | ochre `#ee7a3c`               |

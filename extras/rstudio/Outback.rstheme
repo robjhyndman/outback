@@ -216,7 +216,7 @@
 }
 .ace_keyword:has(+ .ace_markup.ace_href),
 .ace_keyword:has(+ .ace_constant:not(.ace_language):not(.ace_numeric)) {
-  color: #f48d6e;
+  color: #94c8f0;
   font-weight: normal;
 }
 .ace_editor .ace_fenced_div_0,
