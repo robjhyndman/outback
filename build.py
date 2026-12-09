@@ -1284,6 +1284,8 @@ BEEPER = {
     "--color-highlight-reaction": ("focusBorder", "59"),
     "--highlight-bg-color": "editor.findMatchHighlightBackground",
     "--highlight-selected-bg-color": "editor.findMatchBackground",
+    # The chat list sits on .home, whose background this is: transparent by default.
+    "--left-pane-bg": "sideBar.background",
     # Message bubbles: sent in ochre, received in the editor colour.
     "--bubble-out-bg": "button.background",
     "--bubble-out-fg": "button.foreground",
