@@ -1090,6 +1090,12 @@ OBSIDIAN = {
     "--h4-color": Scope("markup.heading"),
     "--h5-color": Scope("markup.heading"),
     "--h6-color": Scope("markup.heading"),
+    # 90% of Obsidian's defaults (1.462em, 1.318em, 1.188em, 1.076em, 1em); h1 is unchanged.
+    "--h2-size": Raw("1.316em"),
+    "--h3-size": Raw("1.186em"),
+    "--h4-size": Raw("1.069em"),
+    "--h5-size": Raw("0.968em"),
+    "--h6-size": Raw("0.9em"),
     "--bold-color": Scope("markup.bold"),
     "--italic-color": Scope("markup.italic"),
     "--link-color": Scope("string.other.link.title"),
