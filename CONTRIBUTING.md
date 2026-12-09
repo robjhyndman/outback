@@ -23,7 +23,7 @@ Positron runs the installed copy of the extension, so run `make install` and rel
 | `make install-extras` | Symlink the `extras/` themes into place and rebuild bat's cache      |
 | `make install-zen`    | Symlink the Zen theme into Zen's default profile (run by `install-extras`) |
 | `make install-obsidian` | Copy the Obsidian theme into every vault Obsidian knows (run by `install-extras`) |
-| `make install-beeper` | Symlink the Beeper theme into Beeper's config folder (run by `install-extras`) |
+| `make install-beeper` | Copy the Beeper theme into Beeper's config folder (run by `install-extras`) |
 | `make clean`          | Remove `build/`                                                      |
 
 ## How the theme is built
@@ -94,6 +94,7 @@ Beeper has two layers of variables: `--appearance-color-*`, which its `--semanti
 Its colour themes set variables on `body` with more specific selectors, so the theme sets them on `:root` and `body` with `!important`, inside a dark-mode media query.
 The variable names come from `build/renderer/*.css` inside `resources/app.asar` in a Beeper install.
 Beeper appends `custom.css` to the page as a `<style>` element; run **Reload custom CSS** from its command bar after `make theme`.
+`make install-beeper` copies `custom.css` rather than linking it, because Beeper (since 4.3.412) reads nothing through a symlink there; `make theme` refreshes the copy.
 
 RStudio's editor (Ace) has its own token names, so `RSTUDIO_TOKENS` in `build.py` maps CSS selectors for them to the TextMate scope whose Positron colour each should copy.
 Two cases need `:has()`: link text is a `keyword` token, as R's `if` is, so it is picked out by the URL that follows it; and unquoted YAML values are plain text, so they take their colour from a line that has a YAML key.

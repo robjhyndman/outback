@@ -27,6 +27,7 @@ theme:
 	@find "$(CONFIG)/sublime-merge/Packages/User" -maxdepth 1 \
 	  -lname "$(CURDIR)/extras/sublime-merge/*" -exec touch -h {} + 2>/dev/null || true
 	@$(MAKE) --no-print-directory install-obsidian OBSIDIAN_REFRESH=1
+	@$(MAKE) --no-print-directory install-beeper BEEPER_REFRESH=1
 
 # Symlink the extras where each app looks for them, so a pull and rebuild updates them.
 CONFIG := $(or $(XDG_CONFIG_HOME),$(HOME)/.config)
@@ -95,15 +96,20 @@ install-obsidian:
 	  done; \
 	done
 
-# Beeper reads custom.css from its config folder; a file already there is kept as custom.css.bak.
+# Beeper reads custom.css from its config folder. It is copied, not linked: Beeper
+# 4.3.412 reads nothing through a symlink there. A custom.css that isn't Outback's
+# is kept as custom.css.bak. BEEPER_REFRESH=1 updates only an Outback copy (make theme does this).
 BEEPER_CSS := $(CONFIG)/BeeperTexts/custom.css
 
 install-beeper:
 	@[ -d "$(dir $(BEEPER_CSS))" ] || exit 0; \
-	 if [ -e "$(BEEPER_CSS)" ] && [ ! -L "$(BEEPER_CSS)" ]; then \
+	 ours=; { [ -L "$(BEEPER_CSS)" ] || grep -qs "^/\* Outback: " "$(BEEPER_CSS)"; } && ours=1; \
+	 [ -z "$(BEEPER_REFRESH)" ] || [ -n "$$ours" ] || exit 0; \
+	 if [ -e "$(BEEPER_CSS)" ] && [ -z "$$ours" ]; then \
 	   mv "$(BEEPER_CSS)" "$(BEEPER_CSS).bak" && echo "moved your custom.css to $(BEEPER_CSS).bak"; fi; \
-	 ln -sfn "$(CURDIR)/extras/beeper/custom.css" "$(BEEPER_CSS)" && echo "linked $(BEEPER_CSS)"; \
-	 echo "in Beeper, run \"Reload custom CSS\" from the command bar"
+	 rm -f "$(BEEPER_CSS)" && cp "$(CURDIR)/extras/beeper/custom.css" "$(BEEPER_CSS)" && \
+	   echo "copied the Beeper theme to $(BEEPER_CSS)"; \
+	 echo "in Beeper, run \"Reload custom CSS\" from the command bar (Ctrl+J)"
 
 check:
 	python3 -I build.py --check
